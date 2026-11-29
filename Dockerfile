@@ -1,11 +1,13 @@
+
 # Etapa 1: Compilar el proyecto con Gradle
-FROM --platform=linux/arm64 eclipse-temurin:21-jdk-jammy AS build
+FROM --platform=linux/amd64 eclipse-temurin:21-jdk-jammy AS build
 
 WORKDIR /workspace
 
 COPY gradlew gradlew
 COPY gradle gradle
 COPY build.gradle settings.gradle ./
+
 RUN chmod +x gradlew
 
 COPY src src
@@ -15,8 +17,8 @@ RUN ./gradlew clean bootJar -x test --no-daemon \
     && test -n "$JAR_FILE" \
     && cp "$JAR_FILE" /tmp/app.jar
 
-# Etapa 2: Ejecutar el JAR en ARM64 nativo
-FROM --platform=linux/arm64 eclipse-temurin:21-jre-jammy
+# Etapa 2: Ejecutar el JAR
+FROM --platform=linux/amd64 eclipse-temurin:21-jre-jammy
 
 WORKDIR /app
 
@@ -29,3 +31,4 @@ USER app
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-Xmx350m", "-jar", "/app/app.jar"]
+
