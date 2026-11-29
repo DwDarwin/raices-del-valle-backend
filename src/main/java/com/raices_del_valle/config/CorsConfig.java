@@ -19,7 +19,7 @@ public class CorsConfig {
                         .allowedOrigins(
                                 "http://localhost:5500",
                                 "http://127.0.0.1:5500",
-                                "https://raices-del-valle.amandachindoy7.workers.dev"
+                                "https://raices-del-valle.dwmotog5.workers.dev"
                         )
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*");
@@ -28,7 +28,7 @@ public class CorsConfig {
                         .allowedOrigins(
                                 "http://localhost:5500",
                                 "http://127.0.0.1:5500",
-                                "https://raices-del-valle.amandachindoy7.workers.dev"
+                                "https://raices-del-valle.dwmotog5.workers.dev"
                         )
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*");
