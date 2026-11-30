@@ -6,6 +6,7 @@ import com.raices_del_valle.dto.auth.RegistroRequestDTO;
 import com.raices_del_valle.dto.auth.RestablecerContrasenaRequestDTO;
 import com.raices_del_valle.dto.usuario.UsuarioResponseDTO;
 import com.raices_del_valle.enums.Rol;
+import com.raices_del_valle.exception.RecursoDuplicadoException;
 import com.raices_del_valle.model.Usuario;
 import com.raices_del_valle.repository.UsuarioRepository;
 import com.raices_del_valle.security.JwtService;
@@ -45,10 +46,15 @@ public class AuthServiceImpl implements AuthService {
         String correo = request.getCorreo().trim().toLowerCase();
 
         if (usuarioRepository.existsByCorreo(correo)) {
-            throw new RuntimeException("El correo ya esta registrado");
+            throw new RecursoDuplicadoException(
+                    "El correo ya está registrado."
+            );
         }
+
         if (usuarioRepository.existsByDocumento(request.getDocumento())) {
-            throw new RuntimeException("El documento de identidad ya está registrado");
+            throw new RecursoDuplicadoException(
+                    "El documento de identidad ya está registrado."
+            );
         }
 
         Usuario usuario = Usuario.builder()
