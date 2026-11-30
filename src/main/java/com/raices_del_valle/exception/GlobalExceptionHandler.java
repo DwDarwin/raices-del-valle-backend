@@ -52,7 +52,18 @@ public class GlobalExceptionHandler {
             IllegalArgumentException ex) {
 
         return construirRespuesta(
-                HttpStatus.BAD_REQUEST,
+                HttpStatus.CONFLICT,
+                ex.getMessage(),
+                null
+        );
+    }
+
+    @ExceptionHandler(RecursoDuplicadoException.class)
+    public ResponseEntity<Map<String, Object>> manejarRecursoDuplicado(
+            RecursoDuplicadoException ex) {
+
+        return construirRespuesta(
+                HttpStatus.CONFLICT,
                 ex.getMessage(),
                 null
         );
