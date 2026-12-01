@@ -4,6 +4,8 @@ package com.raices_del_valle.controller;
 import com.raices_del_valle.dto.request.ProductoRequestDTO;
 import com.raices_del_valle.dto.response.ProductoResponseDTO;
 import com.raices_del_valle.service.ProductoService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/productos")
+@Tag(name = "Products", description = "Catálogo, filtros, ordenamiento y gestión de productos")
 public class ProductoController {
 
     private final ProductoService productoService;
@@ -21,6 +24,7 @@ public class ProductoController {
     }
 
     //para ADMIN
+    @Operation(summary = "Crear un nuevo producto (Admin)")
     @PostMapping
     public ResponseEntity<ProductoResponseDTO> guardarProducto(
             @RequestBody ProductoRequestDTO productoDTO) {
@@ -32,14 +36,14 @@ public class ProductoController {
                 .body(productoGuardado);
     }
 
-
+    @Operation(summary = "Listar todos los productos")
     @GetMapping
     public ResponseEntity<List<ProductoResponseDTO>> listarProductos() {
 
         return ResponseEntity.ok(productoService.listarProductos());
     }
 
-
+    @Operation(summary = "Obtener producto por ID")
     @GetMapping("/{id}")
     public ResponseEntity<ProductoResponseDTO> buscarProductoPorId(
             @PathVariable Integer id) {
@@ -48,7 +52,9 @@ public class ProductoController {
                 productoService.buscarProductoPorId(id)
         );
     }
+
     //buscar por nombre - para catalogo
+    @Operation(summary = "Buscar productos por nombre")
     @GetMapping("/buscar")
     public ResponseEntity<List<ProductoResponseDTO>> buscarPorNombre(
             @RequestParam String nombre) {
@@ -58,6 +64,7 @@ public class ProductoController {
         );
     }
 
+    @Operation(summary = "Actualizar un producto existente (Admin)")
     @PutMapping("/{id}")
     public ResponseEntity<ProductoResponseDTO> actualizarProducto(
             @PathVariable Integer id,
@@ -68,7 +75,7 @@ public class ProductoController {
         );
     }
 
-
+    @Operation(summary = "Eliminar un producto por ID (Admin)")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminarProducto(
             @PathVariable Integer id) {
@@ -79,7 +86,7 @@ public class ProductoController {
         return ResponseEntity.ok("El producto fue eliminado correctamente.");
     }
 
-
+    @Operation(summary = "Filtrar productos por categoría")
     @GetMapping("/categoria/{categoria}")
     public ResponseEntity<List<ProductoResponseDTO>> filtrarPorCategoria(
             @PathVariable String categoria) {
@@ -89,7 +96,7 @@ public class ProductoController {
         );
     }
 
-
+    @Operation(summary = "Listar productos ordenados de mayor a menor precio")
     @GetMapping("/mayor-precio")
     public ResponseEntity<List<ProductoResponseDTO>> ordenarPorMayorPrecio() {
 
@@ -98,7 +105,7 @@ public class ProductoController {
         );
     }
 
-
+    @Operation(summary = "Listar productos ordenados de menor a mayor precio")
     @GetMapping("/menor-precio")
     public ResponseEntity<List<ProductoResponseDTO>> ordenarPorMenorPrecio() {
 
